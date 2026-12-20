@@ -212,10 +212,6 @@ h1 em {
   .side {
     display: block;
   }
-  .ad-sky {
-    position: sticky;
-    top: 5rem;
-  }
 }
 .block {
   background: var(--surface);
@@ -419,24 +415,23 @@ details p {
   margin-block: 1rem;
   overflow: hidden;
 }
-.ad:empty,
-.ad-desktop:empty,
-.ad-mobile:empty {
+.ad:empty {
   display: none;
 }
-.ad-top:has(.ad-desktop:empty):has(.ad-mobile:empty) {
-  display: none;
+.sponsored {
+  margin-block-start: 1.25rem;
+  font-size: 0.9rem;
+  color: #d9cfba;
 }
-.ad-mobile {
-  display: none;
+.sponsored span {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid #6b5a33;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
-@media (max-width: 47.99rem) {
-  .ad-desktop {
-    display: none !important;
-  }
-  .ad-mobile:not(:empty) {
-    display: block;
-  }
+.sponsored a {
+  color: var(--gold-hi);
 }
 
 /* Footer */

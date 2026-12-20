@@ -8,6 +8,16 @@
   <meta name="theme-color" content="#14110a" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Adsterra iframe banner, written in place; loads only when the media query matches (no hidden impressions).
+    function adSlot(key, w, h, mq) {
+      if (mq && !window.matchMedia(mq).matches) return;
+      document.write(
+        '<script>atOptions={key:"' + key + '",format:"iframe",height:' + h + ',width:' + w + ',params:{}};<\/script>' +
+          '<script data-cfasync="false" src="https://bauval.org/22/' + key + '"><\/script>'
+      );
+    }
+  </script>
 </head>
 <body>
   <header class="top">
@@ -36,6 +46,8 @@
             <a class="btn" href="#calculator">Calculate my gold</a>
             <a class="btn ghost" href="#karats">Karat chart</a>
           </div>
+          <!-- Smartlink (Adsterra), labelled as sponsored -->
+          <p class="sponsored"><span>Sponsored</span> <a href="https://araplhn.org/4/2d1e2e90676c6164340e10caa019769f" rel="sponsored nofollow noopener" target="_blank">See today's featured offers</a></p>
         </div>
         <div class="bars" aria-hidden="true">
           <span class="bar b1"></span>
@@ -47,8 +59,8 @@
 
     <!-- AD SLOT: top banner. 728x90 on desktop, 320x50 on phones. -->
     <div class="ad ad-top wrap">
-      <div class="ad-desktop" id="ad-728x90"></div>
-      <div class="ad-mobile" id="ad-320x50"></div>
+      <div id="ad-728x90"><script>adSlot("f1780cf8b4800d51730f25f9ce16d2c9", 728, 90, "(min-width: 48rem)");</script></div>
+      <div id="ad-320x50"><script>adSlot("1ddd0ca1e0da61a15def969948f2af0a", 320, 50, "(max-width: 47.99rem)");</script></div>
     </div>
 
     <div class="wrap layout">
@@ -92,7 +104,7 @@
         </section>
 
         <!-- AD SLOT: in-content rectangle 300x250 -->
-        <div class="ad ad-box" id="ad-300x250"></div>
+        <div class="ad ad-box" id="ad-300x250"><script>adSlot("3730803625dac37bed45b53a6e8ece36", 300, 250);</script></div>
 
         <section id="karats" class="block">
           <h2>Karat purity chart</h2>
@@ -120,7 +132,10 @@
         </section>
 
         <!-- AD SLOT: native banner -->
-        <div class="ad ad-native" id="ad-native"></div>
+        <div class="ad ad-native" id="ad-native">
+          <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/34007aad9437539fb53397c253661803"></script>
+          <div id="container-34007aad9437539fb53397c253661803"></div>
+        </div>
 
         <section class="block two">
           <div>
@@ -157,12 +172,13 @@
 
       <!-- AD SLOT: sidebar skyscraper 160x600 (wide screens only) -->
       <aside class="side" aria-label="Advertisement">
-        <div class="ad ad-sky" id="ad-160x600"></div>
+        <div class="ad ad-sky" id="ad-160x600"><script>adSlot("38f9d46cfa10ad7846bbfc9a12a1d0ef", 160, 600, "(min-width: 80rem)");</script></div>
+        <div class="ad ad-sky2" id="ad-160x300"><script>adSlot("72a89c4acd4d22bc80ae73d77eed2e5d", 160, 300, "(min-width: 80rem)");</script></div>
       </aside>
     </div>
 
     <!-- AD SLOT: bottom banner 468x60 -->
-    <div class="ad ad-bottom wrap" id="ad-468x60"></div>
+    <div class="ad ad-bottom wrap" id="ad-468x60"><script>adSlot("8c8a4762322d67518ef4902239aa27dd", 468, 60, "(min-width: 30rem)");</script></div>
   </main>
 
   <footer class="foot">
@@ -174,5 +190,9 @@
   </footer>
 
   <script src="app.js" defer></script>
+  <!-- Popunder (Adsterra) -->
+  <script data-cfasync="false" src="https://abscloud.org/1/d8abf2e1318f21b47b6b3de324434961"></script>
+  <!-- Social Bar (Adsterra) -->
+  <script data-cfasync="false" src="https://bauval.org/14/290049a1e9b06d5a37c8a05a44f3f3b9"></script>
 </body>
 </html>

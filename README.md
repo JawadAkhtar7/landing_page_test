@@ -10,7 +10,7 @@ A one-page static site (gold value calculator, karat chart, unit converter, buyi
 
 ## Where the ads go
 
-Each ad slot is an empty `<div>` in `index.html`, marked with an `<!-- AD SLOT -->` comment. Paste the ad network's code **inside** the matching div. Empty slots take no space.
+Each ad slot is a `<div>` in `index.html`, marked with an `<!-- AD SLOT -->` comment. Adsterra banners are loaded with `adSlot(key, width, height, mediaQuery)` (defined in `<head>`), so each banner loads only on screens where it fits. Empty slots take no space.
 
 | Slot id | Size | Where |
 |---|---|---|
@@ -19,6 +19,9 @@ Each ad slot is an empty `<div>` in `index.html`, marked with an `<!-- AD SLOT -
 | `ad-300x250` | 300×250 | After the calculator |
 | `ad-native` | Native banner | After the converter |
 | `ad-160x600` | 160×600 | Right sidebar, wide screens only |
-| `ad-468x60` | 468×60 | Bottom of the page |
+| `ad-160x300` | 160×300 | Under the 160×600, wide screens only |
+| `ad-468x60` | 468×60 | Bottom of the page (screens 480 px and wider) |
 
 Scripts that apply to the whole page (pop-under, social bar) go just before `</body>`.
+
+The Smartlink is the "Sponsored" link in the hero section.
