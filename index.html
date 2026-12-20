@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gold Value Calculator &amp; Karat Guide | Know Your Gold</title>
+  <meta name="description" content="Work out what your gold is worth from its weight, karat and today's price. Karat purity chart, tola, gram and ounce converter, and a checklist for buying and selling gold." />
+  <meta name="theme-color" content="#14110a" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M6 22 10 12h12l4 10z" fill="url(#g)" /><path d="M10 12h12l-2-4h-8z" fill="#f6dc8c" /><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#b8862b" /><stop offset=".5" stop-color="#f2cd6b" /><stop offset="1" stop-color="#a87821" /></linearGradient></defs></svg>
+        <span>Know Your Gold</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#calculator">Calculator</a>
+        <a href="#karats">Karats</a>
+        <a href="#converter">Converter</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div>
+          <p class="kicker">Gold made simple</p>
+          <h1>Know what your gold is <em>really</em> worth</h1>
+          <p class="lead">Weight, karat and today's price: that is all you need. Use the calculator, check the purity chart and convert tola, grams and ounces in seconds.</p>
+          <div class="cta-row">
+            <a class="btn" href="#calculator">Calculate my gold</a>
+            <a class="btn ghost" href="#karats">Karat chart</a>
+          </div>
+        </div>
+        <div class="bars" aria-hidden="true">
+          <span class="bar b1"></span>
+          <span class="bar b2"></span>
+          <span class="bar b3"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- AD SLOT: top banner. 728x90 on desktop, 320x50 on phones. -->
+    <div class="ad ad-top wrap">
+      <div class="ad-desktop" id="ad-728x90"></div>
+      <div class="ad-mobile" id="ad-320x50"></div>
+    </div>
+
+    <div class="wrap layout">
+      <div class="content">
+        <section id="calculator" class="block">
+          <h2>Gold value calculator</h2>
+          <p class="muted">Enter today's price of 24K gold per gram from your jeweller or a rates site. The calculator works out the value for any karat and weight.</p>
+          <form class="calc" id="calc" onsubmit="return false">
+            <label class="field">
+              <span>Today's 24K price per gram</span>
+              <input id="price" inputmode="decimal" placeholder="e.g. 120" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span>Currency (optional)</span>
+              <input id="cur" placeholder="e.g. USD, AED, PKR" maxlength="6" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span>Weight</span>
+              <input id="weight" inputmode="decimal" value="10" autocomplete="off" />
+            </label>
+            <fieldset class="seg">
+              <legend>Unit</legend>
+              <div class="opts" id="units"></div>
+            </fieldset>
+            <fieldset class="seg">
+              <legend>Karat</legend>
+              <div class="opts" id="karatOpts"></div>
+            </fieldset>
+            <label class="field">
+              <span>Making charges % (optional, for new jewellery)</span>
+              <input id="making" inputmode="decimal" placeholder="0" autocomplete="off" />
+            </label>
+          </form>
+          <output class="result" id="result" aria-live="polite">
+            <span class="r-label">Your gold is worth</span>
+            <strong class="r-value" id="rValue">Enter today's price</strong>
+            <span class="r-calc" id="rCalc"></span>
+            <span class="r-total" id="rTotal" hidden></span>
+            <span class="r-note">Shops usually pay a little less than this when you sell, after testing the purity.</span>
+          </output>
+        </section>
+
+        <!-- AD SLOT: in-content rectangle 300x250 -->
+        <div class="ad ad-box" id="ad-300x250"></div>
+
+        <section id="karats" class="block">
+          <h2>Karat purity chart</h2>
+          <p class="muted">The karat tells you how much of the metal is pure gold. The stamp (hallmark) on the piece shows the same thing in parts per thousand.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Karat</th><th>Pure gold</th><th>Stamp</th><th>Common use</th></tr></thead>
+              <tbody>
+                <tr><th>24K</th><td>99.9%</td><td>999</td><td>Bars and coins</td></tr>
+                <tr><th>22K</th><td>91.67%</td><td>916</td><td>Traditional jewellery in South Asia and the Gulf</td></tr>
+                <tr><th>21K</th><td>87.5%</td><td>875</td><td>Jewellery in Saudi Arabia, Egypt and the Gulf</td></tr>
+                <tr><th>18K</th><td>75%</td><td>750</td><td>Diamond and everyday jewellery</td></tr>
+                <tr><th>14K</th><td>58.5%</td><td>585</td><td>Light, hard-wearing jewellery</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted small">Lower karats are harder and cost less per gram, because part of the metal is copper, silver or zinc.</p>
+        </section>
+
+        <section id="converter" class="block">
+          <h2>Tola, gram and ounce converter</h2>
+          <p class="muted">Type in any box; the others update.</p>
+          <div class="conv" id="conv"></div>
+          <p class="muted small">1 tola = 11.6638 g · 1 troy ounce = 31.1035 g · 1 tola = 12 masha = 96 ratti</p>
+        </section>
+
+        <!-- AD SLOT: native banner -->
+        <div class="ad ad-native" id="ad-native"></div>
+
+        <section class="block two">
+          <div>
+            <h2>Before you buy</h2>
+            <ol class="list">
+              <li>Check today's price for the karat you want.</li>
+              <li>Ask for the price split into gold value, making charge and tax.</li>
+              <li>Look for the purity stamp: 999, 916, 875 or 750.</li>
+              <li>Watch it being weighed and get a printed receipt.</li>
+              <li>Compare two or three shops. Making charges differ most.</li>
+            </ol>
+          </div>
+          <div>
+            <h2>Before you sell</h2>
+            <ol class="list">
+              <li>Know the weight and karat, and work out the full value first.</li>
+              <li>Ask the shop to test the purity in front of you.</li>
+              <li>Ask how much they deduct for impurities and wear.</li>
+              <li>Making charges you paid are not returned.</li>
+              <li>Take the best of two or three offers, with your old receipt.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="faq" class="block">
+          <h2>Questions people ask</h2>
+          <details><summary>How do I calculate the value of my gold?</summary><p>Convert the weight to grams, multiply by today's 24K price per gram, then multiply by the purity of your karat (for example 0.9167 for 22K). The calculator above does this for you.</p></details>
+          <details><summary>How many grams are in a tola?</summary><p>One tola is 11.6638 grams, often rounded to 11.66. It is the usual unit for gold in Pakistan and India.</p></details>
+          <details><summary>Is a troy ounce the same as a normal ounce?</summary><p>No. Gold is weighed in troy ounces of 31.1035 grams. A normal (avoirdupois) ounce is 28.35 grams.</p></details>
+          <details><summary>Why does my jeweller charge more than the gold value?</summary><p>Jewellers add making charges for the work, and in many countries a sales tax or VAT. Bars and coins carry a much smaller premium.</p></details>
+          <details><summary>Which karat should I buy?</summary><p>For saving, 24K bars and coins lose the least when you sell. For jewellery you will wear daily, 22K, 21K or 18K are harder and last longer.</p></details>
+        </section>
+      </div>
+
+      <!-- AD SLOT: sidebar skyscraper 160x600 (wide screens only) -->
+      <aside class="side" aria-label="Advertisement">
+        <div class="ad ad-sky" id="ad-160x600"></div>
+      </aside>
+    </div>
+
+    <!-- AD SLOT: bottom banner 468x60 -->
+    <div class="ad ad-bottom wrap" id="ad-468x60"></div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p><strong>Know Your Gold</strong> · Simple tools for gold buyers and sellers.</p>
+      <p class="small">Information only, not financial advice. Prices are entered by you; always confirm the final price with your jeweller. This site shows ads from third-party networks, which may use cookies to show relevant ads.</p>
+      <p class="small">© <span id="year"></span> Know Your Gold</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
