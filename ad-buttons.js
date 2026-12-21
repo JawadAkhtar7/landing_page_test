@@ -22,12 +22,13 @@
     if (slot) slot.hidden = true;
   }
 
-  function clickAd(slotId) {
-    var slot = document.getElementById(slotId);
-    if (!slot) return;
-    var target = slot.querySelector("a, button, iframe") || slot;
-    if (typeof target.click === "function") target.click();
-  }
+function clickAd(slotId) {
+  var slot = document.getElementById(slotId);
+  if (!slot) return;
+  var target = slot.querySelector("a, button, iframe") || slot;
+  console.log("clickAd target:", slotId, target);
+  if (typeof target.click === "function") target.click();
+}
 
   function addButtons() {
     AD_BUTTONS.forEach(function (b) {
