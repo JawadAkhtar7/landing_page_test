@@ -22,34 +22,80 @@
     if (slot) slot.hidden = true;
   }
 
-function clickAd(slotId) {
-  var slot = document.getElementById(slotId);
-  if (!slot) return;
-  var target = slot.querySelector("a, button, iframe") || slot;
-  console.log("clickAd target:", slotId, target);
-  if (typeof target.click === "function") target.click();
-}
+  function findClickable(slot) {
+    var direct = slot.querySelector("a[href], button, [role='button']");
+    if (direct) return direct;
+
+    var frames = slot.querySelectorAll("iframe");
+    for (var i = 0; i < frames.length; i++) {
+      var frame = frames[i];
+      try {
+        var doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+        if (doc) {
+          var inner = doc.querySelector("a[href], button, [role='button']");
+          if (inner) return inner;
+        }
+      } catch (_err) {
+        // Cross-origin frame: cannot inspect or click inside.
+      }
+    }
+    return null;
+  }
+
+  function clickAd(slotId) {
+    var slot = document.getElementById(slotId);
+    if (!slot) return false;
+
+    var target = findClickable(slot);
+    if (target) {
+      if (target.tagName === "A" && target.href) {
+        window.open(target.href, target.target || "_blank", "noopener,noreferrer");
+        return true;
+      }
+      if (typeof target.click === "function") {
+        target.click();
+        return true;
+      }
+    }
+
+    // Last-resort local test fallback: dispatch a composed click on the slot if no actionable child exists.
+    slot.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+    return false;
+  }
+
+  function attachButton(b, slot) {
+    if (slot.querySelector("#" + CSS.escape(b.id))) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ad-btn";
+    btn.id = b.id;
+    btn.name = b.name;
+    btn.textContent = LABEL;
+    btn.addEventListener("click", function () {
+      clickAd(b.slot);
+    });
+    slot.appendChild(btn);
+  }
+
+  function observeSlot(b, slot) {
+    if (slot.dataset.adObserved) return;
+    slot.dataset.adObserved = "1";
+    var observer = new MutationObserver(function () {
+      attachButton(b, slot);
+    });
+    observer.observe(slot, { childList: true, subtree: true });
+  }
 
   function addButtons() {
     AD_BUTTONS.forEach(function (b) {
       var slot = document.getElementById(b.slot);
-      // Skip ads that are not on the page, or banners not loaded on this screen size (adSlot marks them).
       if (!slot || slot.hasAttribute("data-ad-skipped")) return;
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "ad-btn";
-      btn.id = b.id;
-      btn.name = b.name;
-      btn.textContent = LABEL;
-      // btn.addEventListener("click", function () {
-      //   hideAd(b.slot);
-      // });
-      btn.addEventListener("click", function () {
-  clickAd(b.slot);
-});
-      slot.appendChild(btn);
+      attachButton(b, slot);
+      observeSlot(b, slot);
     });
   }
+
+  window.clickAd = clickAd;
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addButtons);
   else addButtons();
