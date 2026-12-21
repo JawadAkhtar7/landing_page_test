@@ -17,6 +17,9 @@
 * {
   box-sizing: border-box;
 }
+[hidden] {
+  display: none !important;
+}
 body {
   margin: 0;
 }
@@ -411,12 +414,45 @@ details p {
 /* Ad slots: take no space until an ad is placed in them. */
 .ad {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   margin-block: 1rem;
   overflow: hidden;
 }
 .ad:empty {
   display: none;
+}
+.ad-top > div {
+  text-align: center;
+}
+.ad-native > [id^="container-"] {
+  align-self: stretch;
+}
+/* Small "Hide ad" button next to each ad */
+.ad-btn {
+  display: block;
+  margin: 0.25rem auto 0;
+  padding: 0.1rem 0.5rem;
+  font: inherit;
+  font-size: 0.7rem;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.ad-btn:hover {
+  color: var(--ink);
+  border-color: var(--muted);
+}
+.ad-btn:focus-visible {
+  outline: 3px solid #1a56db;
+  outline-offset: 1px;
+}
+.sponsored .ad-btn {
+  display: inline-block;
+  margin: 0 0 0 0.5rem;
+  color: #b9ad94;
+  border-color: #6b5a33;
 }
 .sponsored {
   margin-block-start: 1.25rem;

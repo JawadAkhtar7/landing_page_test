@@ -10,8 +10,12 @@
   <link rel="stylesheet" href="styles.css" />
   <script>
     // Adsterra iframe banner, written in place; loads only when the media query matches (no hidden impressions).
+    // A banner skipped on this screen size is marked data-ad-skipped, so ad-buttons.js gives it no button.
     function adSlot(key, w, h, mq) {
-      if (mq && !window.matchMedia(mq).matches) return;
+      if (mq && !window.matchMedia(mq).matches) {
+        document.currentScript.parentNode.setAttribute("data-ad-skipped", "");
+        return;
+      }
       document.write(
         '<script>atOptions={key:"' + key + '",format:"iframe",height:' + h + ',width:' + w + ',params:{}};<\/script>' +
           '<script data-cfasync="false" src="https://bauval.org/22/' + key + '"><\/script>'
@@ -47,7 +51,7 @@
             <a class="btn ghost" href="#karats">Karat chart</a>
           </div>
           <!-- Smartlink (Adsterra), labelled as sponsored -->
-          <p class="sponsored"><span>Sponsored</span> <a href="https://araplhn.org/4/2d1e2e90676c6164340e10caa019769f" rel="sponsored nofollow noopener" target="_blank">See today's featured offers</a></p>
+          <p class="sponsored" id="ad-smartlink"><span>Sponsored</span> <a href="https://araplhn.org/4/2d1e2e90676c6164340e10caa019769f" rel="sponsored nofollow noopener" target="_blank">See today's featured offers</a></p>
         </div>
         <div class="bars" aria-hidden="true">
           <span class="bar b1"></span>
@@ -189,6 +193,7 @@
     </div>
   </footer>
 
+  <script src="ad-buttons.js" defer></script>
   <script src="app.js" defer></script>
   <!-- Popunder (Adsterra) -->
   <script data-cfasync="false" src="https://abscloud.org/1/d8abf2e1318f21b47b6b3de324434961"></script>
